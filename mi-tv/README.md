@@ -34,8 +34,8 @@ Con Claude Code basta con abrir el repo y pedirle «aplica la configuración de 
 | Backup | Lista de paquetes, `getprop`, settings global/secure/system, Home original, tamaño/densidad de pantalla. En `backup/`, **limpio**: número de serie, Bluetooth, `android_id`, IPs y demás identificadores tachados (`backup/README.md`) |
 | Debloat | 30 paquetes desactivados con `pm disable-user --user 0` (nada desinstalado), en 4 lotes: ver `debloat.txt` |
 | Salvapantallas | Ambient de Google (`dreamx`, con promos) cambiado a `com.android.dreams.basic/.Colors` |
-| Launcher | CleanYourTV v3.5 (`com.gathin.tvhome`) como Home; dock: TiviMate, Nuvio, SmartTube, S0undTV, Prime Video, ROG Ally |
-| Botones | Helper `HomeKeyService`: Netflix → Nuvio, Prime Video → Prime Video, YouTube → SmartTube, TCL Channel → TiviMate, engranaje → panel de ajustes; `volume_pauses_filter` activo |
+| Launcher | CleanYourTV v3.5 (`com.gathin.tvhome`) como Home; dock: TiviMate, Nuvio + IPTV, SmartTube, S0undTV, Prime Video, ROG Ally |
+| Botones | Helper `HomeKeyService`: Netflix → Nuvio + IPTV, Prime Video → Prime Video, YouTube → SmartTube, TCL Channel → TiviMate, engranaje → panel de ajustes; `volume_pauses_filter` activo |
 | DNS | DNS privado `dns.adguard-dns.com` (bloquea anuncios y rastreadores en todo el sistema; no los de YouTube) |
 
 **Projectivy Launcher desinstalado** (19-11-2026): ya no hacía falta, porque Home, el salvapantallas y los botones van
@@ -55,7 +55,7 @@ desde el menú de la TV: Ajustes → Privacidad (o Sistema → Privacidad), opci
 
 | Qué | Detalle |
 |---|---|
-| Tema | `mi-tema/`: el tema `ambient-glass` del repo (8 paisajes alpinos y de desierto que cambian cada 5 min, con su pie de foto; dock de cristal esmerilado, botones solo con icono) con 6 columnas y 6 apps en el dock (TiviMate, Nuvio, SmartTube, S0undTV, Prime Video, ROG Ally), más Live TV y tus botones. `advanced_effects` activo: el icono enfocado se amplía un poco más (1,12× en vez de 1,10×), se eleva con sombra y su imagen hace zoom. Créditos de las fotos (licencia Unsplash) en `mi-tema/CREDITS.md` |
+| Tema | `mi-tema/`: el tema `ambient-glass` del repo (8 paisajes alpinos y de desierto que cambian cada 5 min, con su pie de foto; dock de cristal esmerilado, botones solo con icono) con 6 columnas y 6 apps en el dock (TiviMate, Nuvio + IPTV, SmartTube, S0undTV, Prime Video, ROG Ally), más Live TV y tus botones. `advanced_effects` activo: el icono enfocado se amplía un poco más (1,12× en vez de 1,10×), se eleva con sombra y su imagen hace zoom. Créditos de las fotos (licencia Unsplash) en `mi-tema/CREDITS.md` |
 | Tema anterior | `mi-tema-aerial/`: el tema aerial (fotos de la ISS) con los mismos botones; para volver a él, envía esa carpeta con `theme.ps1` |
 | Salvapantallas | El reloj del launcher (`com.gathin.tvhome/.ClockDream`), sobre el fondo del tema |
 | Mandos de juego | `gamepad_passthrough`: con un mando conectado (Moonlight), el helper deja pasar todos sus botones; los atajos del mando de la TV no funcionan hasta que lo desconectes |
@@ -77,7 +77,7 @@ Keycodes de este mando (leídos del log `InputReader: TIDD`):
 
 | Botón | keycode | scancode | Ahora abre |
 |---|---|---|---|
-| Netflix | 4062 | 566 | Nuvio (`com.nuvio.app`; antes de una reinstalación era `com.nuvio.tv`) |
+| Netflix | 4062 | 566 | Nuvio + IPTV (`com.nuvio.livetv`, beta instalada a mano; la Nuvio normal de Play Store es `com.nuvio.app`) |
 | Prime Video | 4099 | 752 | Prime Video |
 | YouTube | 190 | 569 | SmartTube |
 | TCL Channel | 4020 | | TiviMate |
