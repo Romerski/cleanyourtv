@@ -34,7 +34,7 @@ Con Claude Code basta con abrir el repo y pedirle «aplica la configuración de 
 | Backup | Lista de paquetes, `getprop`, settings global/secure/system, Home original, tamaño/densidad de pantalla. En `backup/`, **limpio**: número de serie, Bluetooth, `android_id`, IPs y demás identificadores tachados (`backup/README.md`) |
 | Debloat | 30 paquetes desactivados con `pm disable-user --user 0` (nada desinstalado), en 4 lotes: ver `debloat.txt` |
 | Salvapantallas | Ambient de Google (`dreamx`, con promos) cambiado a `com.android.dreams.basic/.Colors` |
-| Launcher | CleanYourTV v3.5 (`com.gathin.tvhome`) como Home; dock: TiviMate, Nuvio Arc, SmartTube, S0undTV, Prime Video, ROG Ally |
+| Launcher | CleanYourTV v3.7 (`com.gathin.tvhome`, instalado el 16-12-2026 con los cambios propios) como Home; dock: TiviMate, Nuvio Arc, SmartTube, S0undTV, Prime Video, ROG Ally |
 | Botones | Helper `HomeKeyService`: Netflix → Nuvio Arc, Prime Video → Prime Video, YouTube → SmartTube, TCL Channel → TiviMate, engranaje → panel de ajustes; `volume_pauses_filter` activo |
 | DNS | DNS privado `dns.adguard-dns.com` (bloquea anuncios y rastreadores en todo el sistema; no los de YouTube) |
 
@@ -193,6 +193,11 @@ Puede devolver paquetes y el Home de Google TV. Activa la depuración otra vez y
 `tools\venv\Scripts\python.exe -I tools\check.py <debloat.txt>` (`--fix` lo vuelve a aplicar).
 `cleanyourtv-launcher.apk` es el launcher ya compilado: `SKIP_BUILD=1` con `build-and-install.ps1` lo reinstala sin compilar
 (cópialo antes a `launcher\app\build\outputs\apk\release\app-release.apk`).
+
+**No solo el firmware:** el actualizador de TCL que va dentro de `com.tcl.ttvs` (activo porque lleva Alexa) también
+actualiza apps de TCL por su cuenta, y una app actualizada vuelve a quedar activa. Pasó el 1-12-2026 con
+`com.tcl.waterfall.overseas`, encontrado el 16-12 y desactivado otra vez con `check.py --fix`. Conviene pasar
+`check.py` de vez en cuando aunque la TV no haya cambiado de firmware.
 
 ## Depuración ADB (puerto 5555)
 
