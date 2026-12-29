@@ -79,7 +79,8 @@ CATALOGUE = {
     "tv.samba.ssm": (
         "acr",
         "Samba TV ACR (\"Samba Services Manager\"): identifies what is on screen, HDMI included, to "
-        "target ads; disabled in 34 Sony and 5 Philips lists in examples/",
+        "target ads; disabled in about two in three Sony lists and about one in five Philips lists "
+        "in examples/",
     ),
     "com.tcl.ttvs": (
         "acr",
@@ -172,11 +173,11 @@ REQUESTED_RE = re.compile(r"requested permissions:(.*?)"
 # Android 5.x prints no "requested permissions" block, only the package's own "grantedPermissions:"
 # at the end of its section. A package in a shared UID has none there: on 5.x its grants are the
 # shared user's, printed under "Shared users:", so probe() reads no block past that header.
-GRANTED_RE = re.compile(r"\n {4}grantedPermissions:\n((?: {6}\S.*(?:\n|$))*)")
+GRANTED_RE = re.compile(r"\r?\n {4}grantedPermissions:\r?\n((?: {6}\S.*(?:\r?\n|$))*)")
 
 
 def shell(dev, command):
-    return (dev.shell(command, read_timeout_s=120.0) or "").strip()
+    return (dev.shell(command, read_timeout_s=120.0) or "").replace("\r\n", "\n").replace("\r", "\n").strip()
 
 
 def connect():

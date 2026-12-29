@@ -24,7 +24,7 @@ Servono JDK 17 e Android SDK platform 34. Su macOS: `brew install openjdk@17 and
 `sdkmanager "platforms;android-34" "build-tools;34.0.0"`. Su Linux lo script di installazione trova
 `~/Android/Sdk` e il `java` nel tuo PATH.
 
-La compilazione legge due proprietà di progetto. La prima è `launcherApplicationId`
+La compilazione legge tre proprietà di progetto. La prima è `launcherApplicationId`
 ([`launcher/app/build.gradle`](../../launcher/app/build.gradle)), e risponde `com.gathin.tvhome` quando non le
 viene passata. Esiste perché alcuni firmware accettano come Home solo un nome di pacchetto che hanno in
 elenco, quindi quegli apparecchi si compilano con un altro id: `com.ts.launcher` su uno Xiaomi del mercato
@@ -47,6 +47,14 @@ nella versione PowerShell) compila il launcher con attivo il suo ricevitore `BOO
 Gestione avvio di Hisense elenca il launcher e lì si può attivare. Gli apparecchi Hisense `songshan` con Android 11 ne
 hanno bisogno perché gli aiuti per il telecomando si colleghino dopo un riavvio; vedi la
 [Risoluzione dei problemi](../TROUBLESHOOTING.md) (in inglese).
+
+La terza è `launcherProcessName`, che per impostazione predefinita è `launcherApplicationId`. Il suo unico
+uso è lo Xiaomi MFTP0 (Android 9): il gestore dello standby del firmware termina con force-stop ogni processo
+il cui nome non contiene due punti, quindi `-PlauncherProcessName=:home` esegue il launcher in un processo
+privato `:home` che sopravvive allo standby (#1434). Su quell'apparecchio si combina con l'id del mercato
+cinese: `./gradlew assembleRelease -PlauncherApplicationId=com.ts.launcher -PlauncherProcessName=:home`; la
+[nota su redmi-mitv-mftp0](../../examples/redmi-mitv-mftp0/debloat.txt) (in inglese) ha i dettagli. Gli script
+di compilazione non la passano.
 
 ## Configurazione
 
@@ -157,7 +165,10 @@ tools/tv.py 'settings put secure screensaver_components com.gathin.tvhome/.Clock
 ## Tasti del telecomando
 
 - Un servizio di accessibilità facoltativo mantiene funzionante il tasto **Ingressi** del telecomando su Google TV
-  (`INPUT_KEY_SERVICE=1` all'installazione).
+  (`INPUT_KEY_SERVICE=1` all'installazione). L'installer lo cerca come componente intero sotto l'application id
+  che sta installando - `<id>/.InputKeyService` oppure `<id>/com.gathin.tvhome.InputKeyService` - quindi una voce
+  che un'altra copia ha lasciato in `enabled_accessibility_services` (una build con un altro application id) non
+  conta come questo già attivo: il componente del pacchetto richiesto viene aggiunto accanto a quella.
 - Può riportare altri tasti a cui rispondeva solo il launcher originale, come il tasto **YouTube** (`app_keys` e
   `input_key_keycodes`, in config.xml o in un tema; `HOME_KEY_SERVICE=1` legge anche `app_keys`).
 - Un prefisso `hold:` su una voce di `app_keys` dà a quel tasto una seconda app: una pressione normale apre l'app senza
@@ -178,7 +189,7 @@ tools/tv.py 'settings put secure screensaver_components com.gathin.tvhome/.Clock
 - Con `settings_key_panel` l'ingranaggio apre un [piccolo pannello di impostazioni rapide](../quick-settings-panel.jpg)
   sopra la Home o qualunque app: Impostazioni TV, Schermo, Rete, App e Impostazioni del launcher.
 
-Il formato completo di `app_keys` è nella [tabella delle chiavi di `themes/README.md`](../../themes/README.md#keys).
+Il formato completo di `app_keys` è nella [tabella delle chiavi di `themes/README.md`](../../themes/README.md#keys), e la guida passo passo per catturare e impostare i tasti è nella [Guida ai tasti del telecomando](../remote-keys.md) (in inglese).
 
 ## Navigazione e immagini
 
